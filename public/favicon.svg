@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" style="image-rendering: pixelated;">
+  <!-- Outer shell (dark pink/purple) -->
+  <path d="M1,1 h12 l2,2 v12 h-14 z" fill="#3f3139" stroke="#ffade3" stroke-width="1" />
+  <!-- Label area (neon cyan) -->
+  <rect x="3" y="2" width="8" height="4" fill="#00dce5" />
+  <!-- Write protect tab -->
+  <rect x="11" y="11" width="2" height="3" fill="#1c1017" />
+  <!-- Metal shutter (silver/light gray) -->
+  <rect x="5" y="9" width="6" height="5" fill="#f3dce8" />
+  <!-- Shutter slot -->
+  <rect x="7" y="10" width="2" height="3" fill="#1c1017" />
+</svg>

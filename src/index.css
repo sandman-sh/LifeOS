@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Retro-Futuristic OS CRT Scanline & Global Styles */
+body {
+  position: relative;
+  background-color: #1c1017;
+  background-image: 
+    linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.25) 50%), 
+    radial-gradient(ellipse at bottom, rgba(152, 137, 255, 0.15) 0%, transparent 60%);
+  background-size: 100% 4px, 100% 100%;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Scanline Overlay (Pointer events none to allow clicking through) */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 2px, 3px 100%;
+  z-index: 9999;
+  opacity: 0.8;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.8; }
+}
+
+/* Vaporwave Grid Background Effect */
+.vapor-grid {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40vh;
+  background: linear-gradient(0deg, rgba(255, 173, 227, 0.2) 0%, transparent 100%);
+  perspective: 500px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.vapor-grid::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(90deg, rgba(0, 244, 254, 0.3) 1px, transparent 1px),
+    linear-gradient(rgba(0, 244, 254, 0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform: rotateX(70deg) translateY(-50px);
+  transform-origin: bottom center;
+  animation: gridMove 5s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: rotateX(70deg) translateY(0); }
+  100% { transform: rotateX(70deg) translateY(40px); }
+}
+
+/* Brutalist/Win95 Window Styles */
+.os-window {
+  background-color: #C0C0C0;
+  border-top: 1.5px solid #FFFFFF;
+  border-left: 1.5px solid #FFFFFF;
+  border-right: 1.5px solid #404040;
+  border-bottom: 1.5px solid #404040;
+  box-shadow: inset 1px 1px 0px #DFDFDF, inset -1px -1px 0px #808080, 2px 2px 8px rgba(0,0,0,0.5);
+  padding: 2px;
+  color: #000;
+}
+
+.os-titlebar {
+  background: linear-gradient(90deg, #2d009d 0%, #190064 100%);
+  padding: 2px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 2px;
+  user-select: none;
+}
+
+.os-titlebar.inactive {
+  background: #808080;
+}
+
+.os-button {
+  background: #C0C0C0;
+  border-top: 1px solid #FFFFFF;
+  border-left: 1px solid #FFFFFF;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: inset 1px 1px 0px #DFDFDF, inset -1px -1px 0px #808080;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.os-button:active {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
+  box-shadow: inset 1px 1px 0px #808080, inset -1px -1px 0px #DFDFDF;
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+/* Brutalist Win95 utility classes */
+.win95-outer {
+  border-top: 2px solid #a48998; /* outline */
+  border-left: 2px solid #a48998; /* outline */
+  border-bottom: 2px solid #160b12; /* surface-container-lowest */
+  border-right: 2px solid #160b12; /* surface-container-lowest */
+}
+
+.win95-inner {
+  border-top: 2px solid #160b12; /* surface-container-lowest */
+  border-left: 2px solid #160b12; /* surface-container-lowest */
+  border-bottom: 2px solid #a48998; /* outline */
+  border-right: 2px solid #a48998; /* outline */
+}
+
+.win95-btn {
+  border-top: 1px solid #a48998;
+  border-left: 1px solid #a48998;
+  border-bottom: 1px solid #160b12;
+  border-right: 1px solid #160b12;
+  background-color: #291c24; /* surface-container */
+}
+
+.win95-btn:active {
+  border-top: 1px solid #160b12;
+  border-left: 1px solid #160b12;
+  border-bottom: 1px solid #a48998;
+  border-right: 1px solid #a48998;
+  transform: translate(1px, 1px);
+}
+
+.inset-border {
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
+}
+
+/* Glassmorphism Panels (Level 1) */
+.glass-panel {
+  background: rgba(28, 16, 23, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid #00f4fe;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Neon Glowing Accents */
+.neon-glow-primary { text-shadow: 0 0 8px rgba(255, 173, 227, 0.8); }
+.neon-glow-secondary { text-shadow: 0 0 8px rgba(99, 247, 255, 0.8); }
+.neon-box-primary { box-shadow: 0 0 12px rgba(255, 173, 227, 0.5); }
+.neon-box-secondary { box-shadow: 0 0 12px rgba(99, 247, 255, 0.5); }
+
+/* Progress Bar Pixel */
+.pixel-progress {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(255,255,255,0.1) 4px,
+    rgba(255,255,255,0.1) 8px
+  );
+}
+
+/* Scrollbars for windows */
+.os-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #808080 #C0C0C0;
+}
+.os-scrollbar::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.os-scrollbar::-webkit-scrollbar-track {
+  background: #DFDFDF;
+  box-shadow: inset 1px 1px 0px #808080;
+}
+.os-scrollbar::-webkit-scrollbar-thumb {
+  background: #C0C0C0;
+  border: 2px solid #DFDFDF;
+  border-top-color: #FFF;
+  border-left-color: #FFF;
+  border-right-color: #808080;
+  border-bottom-color: #808080;
+}
+.os-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Polaroid Card Style & Noise Texture */
+.polaroid-bg {
+  background-color: #f3dce8; /* on-surface */
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuODUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbm9pc2UpIiBvcGFjaXR5PSIwLjA1Ii8+PC9zdmc+');
+}
+
+/* Habit Matrix Disk Slots */
+.disk-slot {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #404040;
+  background-color: #808080;
+  position: relative;
+}
+
+.disk {
+  width: 28px;
+  height: 28px;
+  background-color: #000;
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  border: 1px solid #C0C0C0;
+}
+
+.disk::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  width: 20px;
+  height: 12px;
+  background-color: #C0C0C0;
+}
+
+.disk::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: 8px;
+  height: 6px;
+  background-color: #C0C0C0;
+}
+
+.disk.completed {
+  border-color: #ffade3;
+  box-shadow: 0 0 8px #ffade3, inset 0 0 4px #ffade3;
+}
+
+.disk.completed::after {
+  background-color: #ffade3;
+}
+
+.disk.completed::before {
+  background-color: #ffade3;
+}
+
+/* Hide Scrollbars */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Synthwave Sun */
+.synthwave-sun {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(30vw, 320px);
+  height: min(30vw, 320px);
+  background: linear-gradient(to bottom, #ff4fd8 0%, #ffade3 50%, #00f4fe 100%);
+  border-radius: 50%;
+  filter: blur(1px);
+  box-shadow: 0 0 50px rgba(255, 79, 216, 0.4);
+  z-index: 0;
+  opacity: 0.4;
+  animation: sunPulse 10s ease-in-out infinite alternate;
+  mask-image: linear-gradient(to bottom, 
+    black 0%, black 15%, 
+    transparent 15%, transparent 19%, 
+    black 19%, black 32%, 
+    transparent 32%, transparent 37%, 
+    black 37%, black 50%, 
+    transparent 50%, transparent 56%, 
+    black 56%, black 69%, 
+    transparent 69%, transparent 76%, 
+    black 76%, black 89%, 
+    transparent 89%, transparent 97%, 
+    black 97%, black 100%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, 
+    black 0%, black 15%, 
+    transparent 15%, transparent 19%, 
+    black 19%, black 32%, 
+    transparent 32%, transparent 37%, 
+    black 37%, black 50%, 
+    transparent 50%, transparent 56%, 
+    black 56%, black 69%, 
+    transparent 69%, transparent 76%, 
+    black 76%, black 89%, 
+    transparent 89%, transparent 97%, 
+    black 97%, black 100%
+  );
+}
+
+@keyframes sunPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    box-shadow: 0 0 30px rgba(255, 79, 216, 0.2);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 60px rgba(255, 79, 216, 0.5);
+  }
+}
+
+/* Ambient Floating Particles */
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp 15s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
